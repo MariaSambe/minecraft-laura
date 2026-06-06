@@ -59,3 +59,4 @@ Thumbs.db
 
 # Misc
 .manus-logs/
+.project-config.json
