@@ -145,8 +145,14 @@ export default function Instructions() {
             </ul>
           </Card>
 
-          {/* Botão de Voltar */}
-          <div className="flex justify-center pt-4">
+          {/* Botões de Navegação */}
+          <div className="flex justify-center gap-4 pt-4">
+            <Button
+              onClick={() => setLocation('/tutorial')}
+              className="bg-gradient-to-r from-purple-400 to-pink-400 hover:from-purple-500 hover:to-pink-500 text-white px-8"
+            >
+              Ver Tutorial Completo
+            </Button>
             <Button
               onClick={() => setLocation('/')}
               className="bg-gradient-to-r from-pink-400 to-purple-400 hover:from-pink-500 hover:to-purple-500 text-white px-8"

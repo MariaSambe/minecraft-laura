@@ -5,6 +5,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { GameEngine, BLOCK_TYPES } from '@/components/GameEngine';
 import { Inventory } from '@/components/Inventory';
 import { GameStats } from '@/components/GameStats';
+import { CreativeTools, type ToolType } from '@/components/CreativeTools';
+import { Achievements, type Achievement } from '@/components/Achievements';
+import { AchievementNotification } from '@/components/AchievementNotification';
 import { SoundEffects } from '@/components/SoundEffects';
 import { MagicParticles } from '@/components/MagicParticles';
 import { useLocation } from 'wouter';
@@ -27,9 +30,18 @@ export default function Home() {
   const [, setLocation] = useLocation();
   const [blocks, setBlocks] = useState<Block[]>([]);
   const [selectedBlockType, setSelectedBlockType] = useState<keyof typeof BLOCK_TYPES>('PINK');
+  const [selectedTool, setSelectedTool] = useState<ToolType>('place');
+  const [brushSize, setBrushSize] = useState(1);
   const [showTutorial, setShowTutorial] = useState(true);
+  const [lastAchievement, setLastAchievement] = useState<Achievement | null>(null);
 
   const blockCount = blocks.length;
+
+  const handleAchievementUnlocked = (achievement: Achievement) => {
+    setLastAchievement(achievement);
+    // Tocar som de achievement
+    (window as any).playClickSound?.();
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-purple-50 relative">
@@ -84,6 +96,14 @@ export default function Home() {
 
           {/* Sidebar Controls */}
           <aside className="lg:col-span-1 space-y-4">
+            {/* Creative Tools */}
+            <CreativeTools
+              selectedTool={selectedTool}
+              onSelectTool={setSelectedTool}
+              brushSize={brushSize}
+              onBrushSizeChange={setBrushSize}
+            />
+
             {/* Block Selector */}
             <Inventory selectedBlockType={selectedBlockType} onSelectBlock={setSelectedBlockType} />
 
@@ -115,6 +135,9 @@ export default function Home() {
 
             {/* Stats */}
             <GameStats blocks={blocks} selectedBlockType={selectedBlockType} />
+
+            {/* Achievements */}
+            <Achievements blocks={blocks} onAchievementUnlocked={handleAchievementUnlocked} />
           </aside>
         </div>
 
@@ -152,6 +175,9 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      {/* Achievement Notification */}
+      <AchievementNotification achievement={lastAchievement} />
 
       {/* Footer */}
       <footer className="border-t border-pink-100 bg-white/50 backdrop-blur-sm mt-12 relative z-10">
