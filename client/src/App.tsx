@@ -1,24 +1,28 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Router as WouterRouter, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Instructions from "./pages/Instructions";
 import TutorialExpanded from "./pages/TutorialExpanded";
 
-
 function Router() {
+  // No GitHub Pages o jogo vive em /minecraft-laura/ (import.meta.env.BASE_URL);
+  // sem esta base, o wouter não reconhece a rota inicial e mostra o 404.
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/instructions"} component={Instructions} />
-      <Route path={"/tutorial"} component={TutorialExpanded} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <WouterRouter base={base}>
+      <Switch>
+        <Route path={"/"} component={Home} />
+        <Route path={"/instructions"} component={Instructions} />
+        <Route path={"/tutorial"} component={TutorialExpanded} />
+        <Route path={"/404"} component={NotFound} />
+        {/* Final fallback route */}
+        <Route component={NotFound} />
+      </Switch>
+    </WouterRouter>
   );
 }
 
